@@ -1,3 +1,6 @@
+// Course Upload file 
+// Category option is not working properly
+
 import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "react-hot-toast"
@@ -35,11 +38,22 @@ export default function CourseInformationForm() {
   useEffect(() => {
     const getCategories = async () => {
       setLoading(true)
-      const categories = await fetchCourseCategories()
-      if (categories.length > 0) {
-        // console.log("categories", categories)
-        setCourseCategories(categories)
-      }
+
+      // const categories = await fetchCourseCategories()
+      // if (categories.length > 0) {
+      //   // console.log("categories", categories)
+      //   setCourseCategories(categories)
+      // }
+
+      // temp 
+       const categories = [
+    { _id: "1", name: "Programming" },
+    { _id: "2", name: "Sales" },
+    { _id: "3", name: "Crafting" },
+    { _id: "4", name: "Music" },
+  ]
+  setCourseCategories(categories)
+  
       setLoading(false)
     }
     // if form is in edit mode
